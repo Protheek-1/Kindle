@@ -1,3 +1,24 @@
 [gd_scene format=3 uid="uid://ctw88a4nh7v2j"]
 
-[node name="Main" type="Node2D" unique_id=1785002830]
+[ext_resource type="Shader" uid="uid://c2j4at33sr3yd" path="res://ascii_post.gdshader" id="1_ig7tw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dcsxo"]
+render_priority = 0
+shader = ExtResource("1_ig7tw")
+
+[node name="Main" type="Node3D" unique_id=931498584]
+
+[node name="AsciiOverlay" type="ColorRect" parent="." unique_id=1871139847]
+material = SubResource("ShaderMaterial_dcsxo")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1555053447]
+
+[node name="FuelLabel" type="Label" parent="HUD" unique_id=601215446]
+offset_right = 40.0
+offset_bottom = 23.0
