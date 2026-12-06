@@ -1,0 +1,8 @@
+# Kindle
+<img width="1594" height="889" alt="Screenshot 2026-12-06 232120" src="https://github.com/user-attachments/assets/5ba48a3b-34ab-4f02-926d-e8fa94ae3c6c" />
+
+my first ever 3d game, soon to be a survival game based in the forest and actually will be ascii, also never made an ascii game before so will hopefully turn out okay, controls wasd and space for jump, very early in development, so just lighting and movement works for now
+
+## how to play
+to play go to itch link, download, extract then run, windows only.
+play at: https://protheek.itch.io/kindle
