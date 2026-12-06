@@ -1,14 +1,30 @@
 [gd_scene format=3 uid="uid://ctw88a4nh7v2j"]
 
 [ext_resource type="Shader" uid="uid://c2j4at33sr3yd" path="res://ascii_post.gdshader" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://bpugs0yim4b6" path="res://player.gd" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://sxgj275vetmq" path="res://camera_3d.gd" id="3_h2yge"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_dcsxo"]
 render_priority = 0
 shader = ExtResource("1_ig7tw")
 
+[sub_resource type="BoxMesh" id="BoxMesh_dcsxo"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c84w1"]
+size = Vector3(1, 1.0101929, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_dcsxo"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c84w1"]
+albedo_color = Color(0.13999337, 0.18210721, 0.37855786, 1)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ig7tw"]
+data = PackedVector3Array(1, 0, 1, -1, 0, 1, 1, 0, -1, -1, 0, 1, -1, 0, -1, 1, 0, -1)
+
 [node name="Main" type="Node3D" unique_id=931498584]
 
 [node name="AsciiOverlay" type="ColorRect" parent="." unique_id=1871139847]
+visible = false
 material = SubResource("ShaderMaterial_dcsxo")
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,3 +38,39 @@ mouse_filter = 2
 [node name="FuelLabel" type="Label" parent="HUD" unique_id=601215446]
 offset_right = 40.0
 offset_bottom = 23.0
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1572964500]
+script = ExtResource("2_0xm2m")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player" unique_id=291118054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.635859, 0)
+mesh = SubResource("BoxMesh_dcsxo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1109609085]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.63150024, 0)
+shape = SubResource("BoxShape3D_c84w1")
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=1961864442]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+mesh = SubResource("PlaneMesh_dcsxo")
+surface_material_override/0 = SubResource("StandardMaterial3D_c84w1")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor" unique_id=1172885351]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D" unique_id=2119433014]
+shape = SubResource("ConcavePolygonShape3D_ig7tw")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1133649652]
+transform = Transform3D(-0.42261833, -0.69427204, 0.5825634, 0, 0.64278764, 0.76604444, -0.90630776, 0.32374442, -0.27165383, 3.7351084, 5.7179427, 5.055712)
+shadow_enabled = true
+shadow_blur = 3.022
+directional_shadow_mode = 0
+directional_shadow_max_distance = 25.0
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1918217831]
+transform = Transform3D(0.70710677, -0.49999997, 0.49999997, 0, 0.70710677, 0.70710677, -0.70710677, -0.49999997, 0.49999997, 10, 15, 10)
+projection = 1
+fov = 40.0
+size = 10.0
+far = 50.0
+script = ExtResource("3_h2yge")
