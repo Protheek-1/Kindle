@@ -3,6 +3,8 @@
 
 my first ever 3d game, soon to be a survival game based in the forest and actually will be ascii, also never made an ascii game before so will hopefully turn out okay, controls wasd and space for jump, very early in development, so just lighting and movement works for now
 
+The project is built in godot, credit to jeremy for the campfire asset mesh, i added the textures tho, appologies for any lag
+
 ## how to play
 to play go to itch link, download, extract then run, windows only.
 play at: https://protheek.itch.io/kindle
