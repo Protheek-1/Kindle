@@ -14,7 +14,7 @@ func _ready() -> void:
 	
 	for i in range(3):
 		var base: Vector3 = offsets[i]
-		var top := base + Vector3(tilts[i], 0.65, 0.0)
+		var top := base + Vector3(tilts[i], 0.75, 0.0)
 		var half_w := 0.045
 		st.set_uv(Vector2(0,1))
 		st.add_vertex(base + Vector3(-half_w, 0, 0))

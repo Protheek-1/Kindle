@@ -17,13 +17,13 @@ shader = ExtResource("1_ig7tw")
 size = Vector3(1, 1.0101929, 1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_dcsxo"]
-size = Vector2(40, 40)
+size = Vector2(80, 80)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c84w1"]
-albedo_color = Color(0.026089957, 0.1121429, 0, 1)
+albedo_color = Color(0.0119509315, 0.064315796, 6.016344e-09, 1)
 
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_lquwl"]
-data = PackedVector3Array(20, 0, 20, -20, 0, 20, 20, 0, -20, -20, 0, 20, -20, 0, -20, 20, 0, -20)
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_272bh"]
+data = PackedVector3Array(50, 0, 50, -50, 0, 50, 50, 0, -50, -50, 0, 50, -50, 0, -50, 50, 0, -50)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lquwl"]
 render_priority = 0
@@ -423,20 +423,20 @@ shape = SubResource("BoxShape3D_c84w1")
 mesh = SubResource("PlaneMesh_dcsxo")
 surface_material_override/0 = SubResource("StandardMaterial3D_c84w1")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Floor" unique_id=1419335284]
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor" unique_id=1322662963]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D" unique_id=1565609380]
-shape = SubResource("ConcavePolygonShape3D_lquwl")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D" unique_id=199410838]
+shape = SubResource("ConcavePolygonShape3D_272bh")
 
 [node name="GrassField" type="MultiMeshInstance3D" parent="." unique_id=1081692424]
 material_override = SubResource("ShaderMaterial_lquwl")
+cast_shadow = 0
 script = ExtResource("3_1bvp3")
 density = 40.0
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1133649652]
 transform = Transform3D(-0.50000006, -0.66341394, 0.5566704, 0, 0.64278764, 0.76604444, -0.8660254, 0.38302228, -0.32139385, 3.7351084, 5.7179427, 5.055712)
-light_color = Color(0.47843137, 0.63529414, 0.96862745, 1)
-light_energy = 0.6
+light_color = Color(0.39689478, 0.508266, 0.74979913, 1)
 shadow_enabled = true
 shadow_blur = 3.022
 directional_shadow_mode = 0
@@ -498,7 +498,7 @@ texture = SubResource("ViewportTexture_272bh")
 environment = SubResource("Environment_dcsxo")
 
 [node name="Campfire by jeremy - dxxHpVXHLZg" parent="." unique_id=1105897638 instance=ExtResource("6_7mycd")]
-transform = Transform3D(-0.35355338, 0, 0.35355338, 0, 0.5, 0, -0.35355338, 0, -0.35355338, 2.7106848, 0.3505025, 2.6226797)
+transform = Transform3D(-0.35355338, 0, 0.35355338, 0, 0.5, 0, -0.35355338, 0, -0.35355338, 2.711, 0.551, 2.623)
 
 [node name="campfire_01_Plane_003" parent="Campfire by jeremy - dxxHpVXHLZg" index="0" unique_id=859792126]
 mesh = SubResource("ArrayMesh_272bh")
