@@ -14,8 +14,8 @@ void vertex() {
 	vec2 tuft_xz = INSTANCE_CUSTOM.xy;
 
 	float wave = sin(tuft_xz.x * 0.8 + tuft_xz.y * 0.6 + TIME * wind_speed * 0.5);
-	VERTEX.x += wave * wind_strength * tip_mask * 0.5;
-	VERTEX.z += wave * (wind_strength * 0.2) * tip_mask;
+	VERTEX.x += wave * wind_strength * tip_mask * 0.7;
+	VERTEX.z += wave * (wind_strength * 0.3) * tip_mask;
 
 	vec2 to_blade = tuft_xz - player_pos.xz;
 	float dist = length(to_blade);
