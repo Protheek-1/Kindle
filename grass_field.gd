@@ -14,7 +14,7 @@ func _ready() -> void:
 	
 	for i in range(3):
 		var base: Vector3 = offsets[i]
-		var top := base + Vector3(tilts[i], 0.55, 0.0)
+		var top := base + Vector3(tilts[i], 0.65, 0.0)
 		var half_w := 0.045
 		st.set_uv(Vector2(0,1))
 		st.add_vertex(base + Vector3(-half_w, 0, 0))
@@ -28,8 +28,10 @@ func _ready() -> void:
 	
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_custom_data = true
 	mm.mesh = tuft_mesh
 	mm.instance_count = total_tufts
+
 	for i in range(total_tufts):
 		var pos := Vector3(
 			randf_range(-area_size * 0.5, area_size * 0.5),
@@ -40,4 +42,11 @@ func _ready() -> void:
 		var scale_y := randf_range(0.7, 1.35)
 		var xform := Transform3D(rot.scaled(Vector3(1.0, scale_y, 1.0)), pos)
 		mm.set_instance_transform(i, xform)
+		# Store tuft's X and Z in custom data!
+		mm.set_instance_custom_data(i, Color(pos.x, pos.z, 0.0, 0.0))
+
 	multimesh = mm
+@onready var player: Node3D = get_node_or_null("../Player")
+func _process(_delta: float) -> void:
+	if player and material_override is ShaderMaterial:
+		material_override.set_shader_parameter("player_pos", player.global_position)
