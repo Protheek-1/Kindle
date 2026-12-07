@@ -517,11 +517,11 @@ shape = SubResource("ConcavePolygonShape3D_7mycd")
 [node name="OmniLight3D" type="OmniLight3D" parent="Campfire" unique_id=693051300]
 transform = Transform3D(2.0000002, 0, 0, 0, 2, 0, 0, 0, 2.0000002, 0, 3.5428944, 0)
 light_color = Color(0.87277746, 0.44315454, 5.390644e-06, 1)
-light_energy = 2.961
+light_energy = 6.916
 light_volumetric_fog_energy = 30.0
 shadow_enabled = true
 shadow_opacity = 0.09
-omni_range = 4.067153
+omni_range = 3.7067137
 
 [node name="WarmthZone" type="Area3D" parent="." unique_id=1813723942]
 transform = Transform3D(-0.35355338, 0, 0.35355338, 0, 0.5, 0, -0.35355338, 0, -0.35355338, 2.711, 0.551, 2.623)
