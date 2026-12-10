@@ -9,7 +9,7 @@ var flame_mats: Array[ShaderMaterial] = []
 
 func _process(delta: float) -> void:
 	value = max(min_value, value - drain_per_second * delta)
-	var ratio := value / max_value
+	#var ratio := value / max_value
 	var has_fuel := value > 0.0
 
 	if not light:
@@ -32,8 +32,8 @@ func _process(delta: float) -> void:
 	if light:
 		if has_fuel:
 			var flicker := sin(Time.get_ticks_msec() * 0.01) * 0.25 * ratio
-			light.omni_range = lerp(2.0, 13.0, ratio) + flicker
-			light.light_energy = lerp(0.3, 3.5, ratio) + flicker
+			#light.omni_range = lerp(2.0, 13.0, ratio) + flicker
+			light.light_energy = lerp(0.5, 3.5, ratio) + flicker
 		else:
 			light.light_energy = 0.0
 
