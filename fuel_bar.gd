@@ -20,7 +20,7 @@ func _process(delta: float) -> void:
 		value = move_toward(value, target_fuel, fill_speed * delta)
 	else:
 		value = target_fuel
-	var ratio := value / max_value
+	#var ratio := value / max_value
 	var has_fuel := value > 0.0
 
 	if not light:

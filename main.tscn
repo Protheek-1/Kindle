@@ -30,7 +30,8 @@ size = Vector3(1, 1.0101929, 1)
 size = Vector2(80, 80)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c84w1"]
-albedo_color = Color(0.0119509315, 0.064315796, 6.016344e-09, 1)
+albedo_color = Color(0.07029071, 0.20592791, 0, 1)
+metallic_specular = 0.0
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_272bh"]
 data = PackedVector3Array(40, 0, 40, -40, 0, 40, 40, 0, -40, -40, 0, 40, -40, 0, -40, 40, 0, -40)
@@ -38,13 +39,14 @@ data = PackedVector3Array(40, 0, 40, -40, 0, 40, 40, 0, -40, -40, 0, 40, -40, 0,
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lquwl"]
 render_priority = 0
 shader = ExtResource("3_lquwl")
-shader_parameter/bottom_colour = Color(0.027, 0.114, 0, 1)
-shader_parameter/tip_colour = Color(0.13, 0.42, 0.08, 1)
-shader_parameter/wind_speed = 2.4
+shader_parameter/bottom_colour = Color(0.016575046, 0.038031194, 0.0052649793, 1)
+shader_parameter/tip_colour = Color(0.16556054, 0.29326537, 0.14123377, 1)
+shader_parameter/flower_colour = Color(0.7535818, 0.66667527, 0.76461697, 1)
+shader_parameter/wind_speed = 1.5
 shader_parameter/wind_strength = 0.22
 shader_parameter/player_pos = Vector3(0, 0, 0)
-shader_parameter/trample_radius = 1.25
-shader_parameter/trample_strength = 0.55
+shader_parameter/trample_radius = 1.15
+shader_parameter/trample_strength = 0.85
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7mycd"]
 bg_color = Color(0.97465426, 0.594458, 0, 1)
@@ -69,6 +71,7 @@ background_color = Color(0.011764706, 0.023529412, 0.07058824, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.050980393, 0.09411765, 0.21176471, 1)
 ambient_light_energy = 10.0
+reflected_light_source = 1
 volumetric_fog_enabled = true
 volumetric_fog_density = 0.025
 volumetric_fog_albedo = Color(0.23137255, 0.34901962, 0.59607846, 1)
@@ -450,6 +453,7 @@ shape = SubResource("ConcavePolygonShape3D_272bh")
 script = ExtResource("3_efxa6")
 stick_scene = ExtResource("4_vivmo")
 max_active_sticks = 8
+outer_area_size = 76.0
 min_player_distance = 12.0
 player = NodePath("../Player")
 min_stick_distance = 18.0
@@ -458,7 +462,7 @@ min_stick_distance = 18.0
 material_override = SubResource("ShaderMaterial_lquwl")
 cast_shadow = 0
 script = ExtResource("3_1bvp3")
-density = 40.0
+density = 25.0
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1133649652]
 transform = Transform3D(-0.50000006, -0.66341394, 0.5566704, 0, 0.64278764, 0.76604444, -0.8660254, 0.38302228, -0.32139385, 3.7351084, 5.7179427, 5.055712)
@@ -553,7 +557,7 @@ transform = Transform3D(-0.35355338, 0, 0.35355338, 0, 0.5, 0, -0.35355338, 0, -
 shape = SubResource("SphereShape3D_dcsxo")
 
 [node name="MushroomRed" parent="." unique_id=836572308 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 1.347, 0.35, -0.511)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 1.347, 0.25, -0.511)
 
 [node name="mushroom_Circle_006" parent="MushroomRed" index="0" unique_id=1337046823]
 mesh = ExtResource("11_w48qg")
@@ -564,7 +568,7 @@ mesh = ExtResource("11_w48qg")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomRed2" parent="." unique_id=1370640612 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 7.985319, 0.3499981, -8.595498)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 7.985319, 0.25, -8.595498)
 
 [node name="mushroom_Circle_006" parent="MushroomRed2" index="0" unique_id=1337046823]
 mesh = ExtResource("11_w48qg")
@@ -575,7 +579,7 @@ mesh = ExtResource("11_w48qg")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomRed3" parent="." unique_id=495032015 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 14.188795, 0.3499981, -3.0441341)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 14.188795, 0.25, -3.0441341)
 
 [node name="mushroom_Circle_006" parent="MushroomRed3" index="0" unique_id=1337046823]
 mesh = ExtResource("11_w48qg")
@@ -586,7 +590,7 @@ mesh = ExtResource("11_w48qg")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomRed4" parent="." unique_id=1557464927 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 19.172728, 0.3499981, 3.9786777)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 19.172728, 0.25, 3.9786777)
 
 [node name="mushroom_Circle_006" parent="MushroomRed4" index="0" unique_id=1337046823]
 mesh = ExtResource("11_w48qg")
@@ -597,7 +601,7 @@ mesh = ExtResource("11_w48qg")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomRed5" parent="." unique_id=1521232696 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 12.376448, 0.3499981, 15.532342)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 12.376448, 0.25, 15.532342)
 
 [node name="mushroom_Circle_006" parent="MushroomRed5" index="0" unique_id=1337046823]
 mesh = ExtResource("11_w48qg")
@@ -608,7 +612,7 @@ mesh = ExtResource("11_w48qg")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomRed6" parent="." unique_id=2140464855 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -7.785822, 0.3499981, 27.765625)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -7.785822, 0.25, 27.765625)
 
 [node name="mushroom_Circle_006" parent="MushroomRed6" index="0" unique_id=1337046823]
 mesh = ExtResource("11_w48qg")
@@ -619,7 +623,7 @@ mesh = ExtResource("11_w48qg")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomRed7" parent="." unique_id=1389190225 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 8.072149, 0.3499981, 31.390305)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 8.072149, 0.25, 31.390305)
 
 [node name="mushroom_Circle_006" parent="MushroomRed7" index="0" unique_id=1337046823]
 mesh = ExtResource("11_w48qg")
@@ -630,7 +634,7 @@ mesh = ExtResource("11_w48qg")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomRed8" parent="." unique_id=1512981099 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 23.703588, 0.3499981, 29.577965)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 23.703588, 0.25, 29.577965)
 
 [node name="mushroom_Circle_006" parent="MushroomRed8" index="0" unique_id=1337046823]
 mesh = ExtResource("11_w48qg")
@@ -641,7 +645,7 @@ mesh = ExtResource("11_w48qg")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomRed9" parent="." unique_id=735630196 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 31.632574, 0.3499981, 14.17308)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 31.632574, 0.25, 14.17308)
 
 [node name="mushroom_Circle_006" parent="MushroomRed9" index="0" unique_id=1337046823]
 mesh = ExtResource("11_w48qg")
@@ -652,7 +656,7 @@ mesh = ExtResource("11_w48qg")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomRed10" parent="." unique_id=1967985391 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 26.195562, 0.3499981, -14.371262)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 26.195562, 0.25, -14.371262)
 
 [node name="mushroom_Circle_006" parent="MushroomRed10" index="0" unique_id=1337046823]
 mesh = ExtResource("11_w48qg")
@@ -663,7 +667,7 @@ mesh = ExtResource("11_w48qg")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomRed11" parent="." unique_id=1331749487 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 19.625845, 0.3499981, -24.112587)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 19.625845, 0.25, -24.112587)
 
 [node name="mushroom_Circle_006" parent="MushroomRed11" index="0" unique_id=1337046823]
 mesh = ExtResource("11_w48qg")
@@ -674,7 +678,7 @@ mesh = ExtResource("11_w48qg")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomRed12" parent="." unique_id=267832324 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 2.8617, 0.3499981, -30.682316)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 2.8617, 0.25, -30.682316)
 
 [node name="mushroom_Circle_006" parent="MushroomRed12" index="0" unique_id=1337046823]
 mesh = ExtResource("11_w48qg")
@@ -685,7 +689,7 @@ mesh = ExtResource("11_w48qg")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomRed13" parent="." unique_id=1661661434 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -12.7697315, 0.3499981, -23.886044)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -12.7697315, 0.25, -23.886044)
 
 [node name="mushroom_Circle_006" parent="MushroomRed13" index="0" unique_id=1337046823]
 mesh = ExtResource("11_w48qg")
@@ -696,7 +700,7 @@ mesh = ExtResource("11_w48qg")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomRed14" parent="." unique_id=77590752 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -32.25238, 0.3499981, -32.494656)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -32.25238, 0.25, -32.494656)
 
 [node name="mushroom_Circle_006" parent="MushroomRed14" index="0" unique_id=1337046823]
 mesh = ExtResource("11_w48qg")
@@ -707,7 +711,7 @@ mesh = ExtResource("11_w48qg")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomRed15" parent="." unique_id=1211349883 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -29.760414, 0.3499981, -18.222485)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -29.760414, 0.25, -18.222485)
 
 [node name="mushroom_Circle_006" parent="MushroomRed15" index="0" unique_id=1337046823]
 mesh = ExtResource("11_w48qg")
@@ -718,7 +722,7 @@ mesh = ExtResource("11_w48qg")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomRed16" parent="." unique_id=115505051 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -35.423973, 0.3499981, 8.736069)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -35.423973, 0.25, 8.736069)
 
 [node name="mushroom_Circle_006" parent="MushroomRed16" index="0" unique_id=1337046823]
 mesh = ExtResource("11_w48qg")
@@ -729,7 +733,7 @@ mesh = ExtResource("11_w48qg")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomRed17" parent="." unique_id=50513414 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -21.151802, 0.3499981, 8.736069)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -21.151802, 0.25, 8.736069)
 
 [node name="mushroom_Circle_006" parent="MushroomRed17" index="0" unique_id=1337046823]
 mesh = ExtResource("11_w48qg")
@@ -740,7 +744,7 @@ mesh = ExtResource("11_w48qg")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomRed18" parent="." unique_id=452798508 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -32.25238, 0.3499981, 25.273663)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -32.25238, 0.25, 25.273663)
 
 [node name="mushroom_Circle_006" parent="MushroomRed18" index="0" unique_id=1337046823]
 mesh = ExtResource("11_w48qg")
@@ -751,7 +755,7 @@ mesh = ExtResource("11_w48qg")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomRed19" parent="." unique_id=192760537 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -22.511055, 0.3499981, 30.484135)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -22.511055, 0.25, 30.484135)
 
 [node name="mushroom_Circle_006" parent="MushroomRed19" index="0" unique_id=1337046823]
 mesh = ExtResource("11_w48qg")
@@ -762,7 +766,7 @@ mesh = ExtResource("11_w48qg")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomRed20" parent="." unique_id=8207935 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -6.879631, 0.3499981, 38.41312)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -6.879631, 0.25, 38.41312)
 
 [node name="mushroom_Circle_006" parent="MushroomRed20" index="0" unique_id=1337046823]
 mesh = ExtResource("11_w48qg")
@@ -773,7 +777,7 @@ mesh = ExtResource("11_w48qg")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomRed21" parent="." unique_id=986412847 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 3.3147736, 0.3499981, 22.55515)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 3.3147736, 0.25, 22.55515)
 
 [node name="mushroom_Circle_006" parent="MushroomRed21" index="0" unique_id=1337046823]
 mesh = ExtResource("11_w48qg")
@@ -784,7 +788,7 @@ mesh = ExtResource("11_w48qg")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomRed22" parent="." unique_id=881397298 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -2.1222382, 0.3499981, -15.503979)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -2.1222382, 0.25, -15.503979)
 
 [node name="mushroom_Circle_006" parent="MushroomRed22" index="0" unique_id=1337046823]
 mesh = ExtResource("11_w48qg")
@@ -795,7 +799,7 @@ mesh = ExtResource("11_w48qg")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomRed23" parent="." unique_id=1790112592 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -14.116833, 0.3499981, -8.77232)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -14.116833, 0.25, -8.77232)
 
 [node name="mushroom_Circle_006" parent="MushroomRed23" index="0" unique_id=1337046823]
 mesh = ExtResource("11_w48qg")
@@ -806,7 +810,7 @@ mesh = ExtResource("11_w48qg")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomRed24" parent="." unique_id=1887736694 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 38.390114, 0.3499981, -31.415176)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 38.390114, 0.25, -31.415176)
 
 [node name="mushroom_Circle_006" parent="MushroomRed24" index="0" unique_id=1337046823]
 mesh = ExtResource("11_w48qg")
@@ -817,7 +821,7 @@ mesh = ExtResource("11_w48qg")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomRed25" parent="." unique_id=1456456868 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -18.058632, 0.3499981, -36.577156)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -18.058632, 0.25, -36.577156)
 
 [node name="mushroom_Circle_006" parent="MushroomRed25" index="0" unique_id=1337046823]
 mesh = ExtResource("11_w48qg")
@@ -828,7 +832,7 @@ mesh = ExtResource("11_w48qg")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomRed26" parent="." unique_id=369201571 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 22.238106, 0.3499981, -34.745487)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 22.238106, 0.25, -34.745487)
 
 [node name="mushroom_Circle_006" parent="MushroomRed26" index="0" unique_id=1337046823]
 mesh = ExtResource("11_w48qg")
@@ -839,7 +843,7 @@ mesh = ExtResource("11_w48qg")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomRed27" parent="." unique_id=60750907 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -9.899384, 0.3499981, 17.207336)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -9.899384, 0.25, 17.207336)
 
 [node name="mushroom_Circle_006" parent="MushroomRed27" index="0" unique_id=1337046823]
 mesh = ExtResource("11_w48qg")
@@ -850,7 +854,7 @@ mesh = ExtResource("11_w48qg")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomRed28" parent="." unique_id=1605633272 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -28.715626, 0.3499981, -4.273159)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -28.715626, 0.25, -4.273159)
 
 [node name="mushroom_Circle_006" parent="MushroomRed28" index="0" unique_id=1337046823]
 mesh = ExtResource("11_w48qg")
@@ -861,7 +865,7 @@ mesh = ExtResource("11_w48qg")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomPurple" parent="." unique_id=2033393053 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -4.172837, 0.35, 2.6926093)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -4.172837, 0.25, 2.6926093)
 
 [node name="mushroom_Circle_006" parent="MushroomPurple" index="0" unique_id=1337046823]
 mesh = ExtResource("12_vivmo")
@@ -872,7 +876,7 @@ mesh = ExtResource("12_vivmo")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomPurple2" parent="." unique_id=627386299 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -19.991806, 0.35, -15.2910595)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -19.991806, 0.25, -15.2910595)
 
 [node name="mushroom_Circle_006" parent="MushroomPurple2" index="0" unique_id=1337046823]
 mesh = ExtResource("12_vivmo")
@@ -883,7 +887,7 @@ mesh = ExtResource("12_vivmo")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomPurple3" parent="." unique_id=2142137325 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -20.324837, 0.35, -32.275635)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -20.324837, 0.25, -32.275635)
 
 [node name="mushroom_Circle_006" parent="MushroomPurple3" index="0" unique_id=1337046823]
 mesh = ExtResource("12_vivmo")
@@ -894,7 +898,7 @@ mesh = ExtResource("12_vivmo")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomPurple4" parent="." unique_id=494638261 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -0.8425293, 0.35, -37.104584)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -0.8425293, 0.25, -37.104584)
 
 [node name="mushroom_Circle_006" parent="MushroomPurple4" index="0" unique_id=1337046823]
 mesh = ExtResource("12_vivmo")
@@ -905,7 +909,7 @@ mesh = ExtResource("12_vivmo")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomPurple5" parent="." unique_id=403689817 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -2.174652, 0.35, -21.285614)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -2.174652, 0.25, -21.285614)
 
 [node name="mushroom_Circle_006" parent="MushroomPurple5" index="0" unique_id=1337046823]
 mesh = ExtResource("12_vivmo")
@@ -916,7 +920,7 @@ mesh = ExtResource("12_vivmo")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomPurple6" parent="." unique_id=1993530250 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 14.97644, 0.35, -32.608665)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 14.97644, 0.25, -32.608665)
 
 [node name="mushroom_Circle_006" parent="MushroomPurple6" index="0" unique_id=1337046823]
 mesh = ExtResource("12_vivmo")
@@ -927,7 +931,7 @@ mesh = ExtResource("12_vivmo")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomPurple7" parent="." unique_id=1976300298 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 28.297676, 0.35, -26.614109)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 28.297676, 0.25, -26.614109)
 
 [node name="mushroom_Circle_006" parent="MushroomPurple7" index="0" unique_id=1337046823]
 mesh = ExtResource("12_vivmo")
@@ -938,7 +942,7 @@ mesh = ExtResource("12_vivmo")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomPurple8" parent="." unique_id=174937148 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 12.811745, 0.35, -16.62318)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 12.811745, 0.25, -16.62318)
 
 [node name="mushroom_Circle_006" parent="MushroomPurple8" index="0" unique_id=1337046823]
 mesh = ExtResource("12_vivmo")
@@ -949,7 +953,7 @@ mesh = ExtResource("12_vivmo")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomPurple9" parent="." unique_id=76731404 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 32.12755, 0.35, -13.792418)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 32.12755, 0.25, -13.792418)
 
 [node name="mushroom_Circle_006" parent="MushroomPurple9" index="0" unique_id=1337046823]
 mesh = ExtResource("12_vivmo")
@@ -960,7 +964,7 @@ mesh = ExtResource("12_vivmo")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomPurple10" parent="." unique_id=219967556 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 30.628899, 0.35, 1.0274544)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 30.628899, 0.25, 1.0274544)
 
 [node name="mushroom_Circle_006" parent="MushroomPurple10" index="0" unique_id=1337046823]
 mesh = ExtResource("12_vivmo")
@@ -971,7 +975,7 @@ mesh = ExtResource("12_vivmo")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomPurple11" parent="." unique_id=1006270968 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 33.792694, 0.35, 5.689889)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 33.792694, 0.25, 5.689889)
 
 [node name="mushroom_Circle_006" parent="MushroomPurple11" index="0" unique_id=1337046823]
 mesh = ExtResource("12_vivmo")
@@ -982,7 +986,7 @@ mesh = ExtResource("12_vivmo")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomPurple12" parent="." unique_id=574859641 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 27.798141, 0.35, 34.830093)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 27.798141, 0.25, 34.830093)
 
 [node name="mushroom_Circle_006" parent="MushroomPurple12" index="0" unique_id=1337046823]
 mesh = ExtResource("12_vivmo")
@@ -993,7 +997,7 @@ mesh = ExtResource("12_vivmo")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomPurple13" parent="." unique_id=2105996798 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 34.79178, 0.35, 29.83463)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 34.79178, 0.25, 29.83463)
 
 [node name="mushroom_Circle_006" parent="MushroomPurple13" index="0" unique_id=1337046823]
 mesh = ExtResource("12_vivmo")
@@ -1004,7 +1008,7 @@ mesh = ExtResource("12_vivmo")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomPurple14" parent="." unique_id=1433752489 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 15.975533, 0.35, 26.171291)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 15.975533, 0.25, 26.171291)
 
 [node name="mushroom_Circle_006" parent="MushroomPurple14" index="0" unique_id=1337046823]
 mesh = ExtResource("12_vivmo")
@@ -1015,7 +1019,7 @@ mesh = ExtResource("12_vivmo")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomPurple15" parent="." unique_id=1138997260 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 10.647034, 0.35, 36.162216)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 10.647034, 0.25, 36.162216)
 
 [node name="mushroom_Circle_006" parent="MushroomPurple15" index="0" unique_id=1337046823]
 mesh = ExtResource("12_vivmo")
@@ -1026,7 +1030,7 @@ mesh = ExtResource("12_vivmo")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomPurple16" parent="." unique_id=966687616 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -5.005417, 0.35, 18.678093)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -5.005417, 0.25, 18.678093)
 
 [node name="mushroom_Circle_006" parent="MushroomPurple16" index="0" unique_id=1337046823]
 mesh = ExtResource("12_vivmo")
@@ -1037,7 +1041,7 @@ mesh = ExtResource("12_vivmo")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomPurple17" parent="." unique_id=1962479566 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -13.164673, 0.35, 31.00024)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -13.164673, 0.25, 31.00024)
 
 [node name="mushroom_Circle_006" parent="MushroomPurple17" index="0" unique_id=1337046823]
 mesh = ExtResource("12_vivmo")
@@ -1048,7 +1052,7 @@ mesh = ExtResource("12_vivmo")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomPurple18" parent="." unique_id=1865356599 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -29.81622, 0.35, 34.830093)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -29.81622, 0.25, 34.830093)
 
 [node name="mushroom_Circle_006" parent="MushroomPurple18" index="0" unique_id=1337046823]
 mesh = ExtResource("12_vivmo")
@@ -1059,7 +1063,7 @@ mesh = ExtResource("12_vivmo")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomPurple19" parent="." unique_id=508945441 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -29.483189, 0.35, 19.011131)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -29.483189, 0.25, 19.011131)
 
 [node name="mushroom_Circle_006" parent="MushroomPurple19" index="0" unique_id=1337046823]
 mesh = ExtResource("12_vivmo")
@@ -1070,7 +1074,7 @@ mesh = ExtResource("12_vivmo")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomPurple20" parent="." unique_id=78386095 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -35.144714, 0.35, -1.3037567)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -35.144714, 0.25, -1.3037567)
 
 [node name="mushroom_Circle_006" parent="MushroomPurple20" index="0" unique_id=1337046823]
 mesh = ExtResource("12_vivmo")
@@ -1081,7 +1085,7 @@ mesh = ExtResource("12_vivmo")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomPurple21" parent="." unique_id=1817386019 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -18.659683, 0.35, -21.28561)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -18.659683, 0.25, -21.28561)
 
 [node name="mushroom_Circle_006" parent="MushroomPurple21" index="0" unique_id=1337046823]
 mesh = ExtResource("12_vivmo")
@@ -1092,7 +1096,7 @@ mesh = ExtResource("12_vivmo")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomPurple22" parent="." unique_id=1541834039 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -37.97547, 0.35, -22.284704)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -37.97547, 0.25, -22.284704)
 
 [node name="mushroom_Circle_006" parent="MushroomPurple22" index="0" unique_id=1337046823]
 mesh = ExtResource("12_vivmo")
@@ -1103,7 +1107,7 @@ mesh = ExtResource("12_vivmo")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomPurple23" parent="." unique_id=94622949 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -16.994522, 0.35, -1.470274)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -16.994522, 0.25, -1.470274)
 
 [node name="mushroom_Circle_006" parent="MushroomPurple23" index="0" unique_id=1337046823]
 mesh = ExtResource("12_vivmo")
@@ -1114,7 +1118,7 @@ mesh = ExtResource("12_vivmo")
 shape = SubResource("ConcavePolygonShape3D_kek77")
 
 [node name="MushroomPurple24" parent="." unique_id=1296530042 instance=ExtResource("9_kek77")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 25.300407, 0.35, -5.9661894)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 25.300407, 0.25, -5.9661894)
 
 [node name="mushroom_Circle_006" parent="MushroomPurple24" index="0" unique_id=1337046823]
 mesh = ExtResource("12_vivmo")
