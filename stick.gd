@@ -5,7 +5,7 @@ signal picked_up(stick_node: Node3D)
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 func _process(_delta: float) -> void:
-	if player and global_position.distance_to(player.global_position) < 0.8:
+	if player and global_position.distance_to(player.global_position) < 0.4:
 		try_pickup(player)
 func _on_body_entered(body: Node3D) -> void:
 	try_pickup(body)
