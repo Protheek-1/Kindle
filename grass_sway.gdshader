@@ -1,5 +1,6 @@
 shader_type spatial;
-render_mode cull_disabled, unshaded;
+render_mode cull_disabled;
+stencil_mode write, compare_always, 1;
 
 uniform vec3 bottom_colour : source_color = vec3(0.03, 0.05, 0.04);
 uniform vec3 tip_colour : source_color = vec3(0.24, 0.35, 0.26);

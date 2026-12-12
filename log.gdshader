@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode unshaded, cull_back, blend_mix, depth_prepass_alpha;
+stencil_mode write, compare_always, 1;
 
 uniform vec3 bark_light : source_color = vec3(0.84, 0.80, 0.74); // Bright ASCII ink on lit side
 uniform vec3 bark_mid : source_color = vec3(0.38, 0.36, 0.33);   // Midtone ink on shadow side

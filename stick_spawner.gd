@@ -6,7 +6,7 @@ extends Node3D
 @export var outer_area_size: float = 80.0
 @export var inner_clearing_size: float = 20.0
 @export var min_player_distance: float = 10.0
-@export var ground_y: float = 0.4
+@export var ground_y: float = 0.25
 @export var player: Node3D
 @export var min_stick_distance: float = 10.0
 

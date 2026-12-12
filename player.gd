@@ -8,6 +8,7 @@ const  DASH_DURATION = 0.18
 const DASH_COOLDOWN = 0.4
 const DASH_HEAT_COST = 0.07
 @export var max_sticks: int = 3
+@export var wall_material: ShaderMaterial
 var held_sticks: int = 0
 var dash_timer: float = 0.0
 var dash_cooldown_timer: float = 0.0
@@ -15,6 +16,9 @@ var dash_direction: Vector3 = Vector3.ZERO
 var temp_bar: ProgressBar
 
 func _physics_process(delta: float) -> void:
+	RenderingServer.global_shader_parameter_set("player_pos", global_position)
+	if wall_material:
+		wall_material.set_shader_parameter("player_world_pos", global_position)
 	if not temp_bar:
 		temp_bar = get_tree().root.find_child("*Temp*", true, false) as ProgressBar
 	if dash_timer > 0.0:

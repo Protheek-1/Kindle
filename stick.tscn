@@ -11,7 +11,7 @@ resource_name = "None"
 albedo_texture = SubResource("CompressedTexture2D_0algd")
 emission_enabled = true
 emission = Color(0.2522994, 0.16386378, 0.02029823, 1)
-emission_energy_multiplier = 0.57
+emission_energy_multiplier = 3.56
 texture_filter = 2
 metadata/_gltf_primary_texture_coord = 0
 
@@ -62,5 +62,11 @@ mesh = SubResource("ArrayMesh_w10rv")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1383624643]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05140114, 0, -0.28784567)
 shape = SubResource("SphereShape3D_dcsxo")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1726866327]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03325203, 0.2904244, -0.43814823)
+light_color = Color(0.90688336, 0.7753292, 0.49677938, 1)
+light_energy = 0.8
+omni_range = 2.293
 
 [editable path="Tree branch by Poly by Google - 8w-ed__H6Tl"]

@@ -1,5 +1,7 @@
 shader_type spatial;
 render_mode depth_draw_opaque;
+stencil_mode write, compare_always, 1;
+
 uniform vec3 leaf_mid : source_color = vec3(0.08, 0.34, 0.08);
 uniform vec3 leaf_tip : source_color = vec3(0.24, 0.62, 0.14);
 uniform float glyph_scale = 6.5; // Higher = denser, smaller leaf characters

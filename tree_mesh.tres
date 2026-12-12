@@ -7,12 +7,12 @@
 resource_name = "log"
 render_priority = 0
 shader = ExtResource("1_mmbrx")
-shader_parameter/bark_light = Color(0.21330076, 0.13372514, 0.08945293, 1)
-shader_parameter/bark_mid = Color(0.1701737, 0.08733312, 0.044246018, 1)
-shader_parameter/bark_dark = Color(0.13466042, 0.07603776, 0.05350259, 1)
-shader_parameter/bg_opacity = 1.0
+shader_parameter/bark_light = Color(0.19434467, 0.12097334, 0.08061532, 1)
+shader_parameter/bark_mid = Color(0.14367813, 0.0857924, 0.0514357, 1)
+shader_parameter/bark_dark = Color(0.11490259, 0.061802723, 0.044102676, 1)
+shader_parameter/bg_opacity = 0.9600000456
 shader_parameter/moss_tint = Color(0.10080377, 0.09727555, 0.004735639, 1)
-shader_parameter/character_size = 0.5
+shader_parameter/character_size = 0.35600001528006
 shader_parameter/density = 3
 shader_parameter/row_jitter = 0.65
 shader_parameter/light_dir = Vector3(0.6, 0.4, 0.7)

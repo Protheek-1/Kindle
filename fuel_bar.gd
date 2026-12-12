@@ -51,7 +51,9 @@ func _process(delta: float) -> void:
 	# 2. Fade flame alpha & emission down to completely invisible at 0% fuel
 	for mat in flame_mats:
 		mat.set_shader_parameter("emission_energy", max_flame_emission * ratio)
-		var col: Color = mat.get_shader_parameter("albedo")
+		var param = mat.get_shader_parameter("albedo")
+		var col: Color = param if param is Color else Color(1.0, 0.55, 0.1)
+
 		col.a = ratio
 		mat.set_shader_parameter("albedo", col)
 
