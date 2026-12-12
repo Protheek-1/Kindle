@@ -2,14 +2,25 @@ extends ProgressBar
 
 @export var drain_per_second: float = 2.0
 @export var max_flame_emission: float = 4.0
-
+@export var fuel_per_stick: float = 20.0
+@export var drop_off_radius: float = 3.8
+@export var fill_speed: float = 35.0
+var target_fuel: float = -1.0
 var light: OmniLight3D
 var warmth_zone: Area3D
 var flame_mats: Array[ShaderMaterial] = []
+var campfire: Node3D
+var player: Node3D
 
 func _process(delta: float) -> void:
-	value = max(min_value, value - drain_per_second * delta)
-	#var ratio := value / max_value
+	if target_fuel < 0.0:
+		target_fuel = value
+	target_fuel = max(min_value, target_fuel - drain_per_second * delta)
+	if value < target_fuel:
+		value = move_toward(value, target_fuel, fill_speed * delta)
+	else:
+		value = target_fuel
+	var ratio := value / max_value
 	var has_fuel := value > 0.0
 
 	if not light:
@@ -47,3 +58,13 @@ func _process(delta: float) -> void:
 	# 3. Keep WarmthZone full-size until fuel completely hits 0
 	if warmth_zone:
 		warmth_zone.monitoring = has_fuel
+	
+	if not campfire:
+		campfire = get_tree().root.find_child("Campfire", true, false)
+	if not player:
+		player = get_tree().root.find_child("Player", true, false)
+	if campfire and player and campfire.global_position.distance_to(player.global_position) <= drop_off_radius:
+		if player.has_method("consume_sticks"):
+			var sticks_added: int = player.consume_sticks()
+			if sticks_added > 0:
+				target_fuel = min(max_value, target_fuel + sticks_added * fuel_per_stick)

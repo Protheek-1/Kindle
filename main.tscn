@@ -6,11 +6,13 @@
 [ext_resource type="Script" uid="uid://dkd463ax2lxdv" path="res://stick_spawner.gd" id="3_efxa6"]
 [ext_resource type="Script" uid="uid://sxgj275vetmq" path="res://camera_3d.gd" id="3_h2yge"]
 [ext_resource type="Shader" uid="uid://bom2ywhid63n0" path="res://grass_sway.gdshader" id="3_lquwl"]
+[ext_resource type="PackedScene" uid="uid://dj71sgoc3bhq7" path="res://stick.tscn" id="4_vivmo"]
 [ext_resource type="PackedScene" uid="uid://dnbnmydi1mlvl" path="res://Campfire by jeremy - dxxHpVXHLZg.glb" id="6_7mycd"]
 [ext_resource type="Script" uid="uid://cjg5vdvg43mc7" path="res://fuel_bar.gd" id="6_272bh"]
 [ext_resource type="Script" uid="uid://b0r0126v6ox8n" path="res://temp_bar.gd" id="7_5vw27"]
 [ext_resource type="PackedScene" uid="uid://b8nrdmjkj3b84" path="res://Mushroom by jeremy - 2DAaKHD48ZP.glb" id="9_kek77"]
 [ext_resource type="PackedScene" uid="uid://bnkagq8jlwfhc" path="res://Low Poly Tree by julesgamer70000 - G7B5nPsSZs.glb" id="10_4c57u"]
+[ext_resource type="Script" uid="uid://d0j0lr4gsuqwi" path="res://campfire.gd" id="11_2cqfq"]
 [ext_resource type="ArrayMesh" uid="uid://dm55pq8ndkdjf" path="res://mushroom_red_mesh.tres" id="11_w48qg"]
 [ext_resource type="ArrayMesh" uid="uid://cc6wcd08it0vo" path="res://mushroom_purple_mesh.tres" id="12_vivmo"]
 [ext_resource type="ArrayMesh" uid="uid://spiqdwi10wct" path="res://tree_mesh.tres" id="14_2cqfq"]
@@ -444,8 +446,13 @@ surface_material_override/0 = SubResource("StandardMaterial3D_c84w1")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D" unique_id=298542928]
 shape = SubResource("ConcavePolygonShape3D_272bh")
 
-[node name="StickSpawner" type="Node3D" parent="." unique_id=251467580]
+[node name="StickSpawner" type="Node3D" parent="." unique_id=251467580 node_paths=PackedStringArray("player")]
 script = ExtResource("3_efxa6")
+stick_scene = ExtResource("4_vivmo")
+max_active_sticks = 8
+min_player_distance = 12.0
+player = NodePath("../Player")
+min_stick_distance = 18.0
 
 [node name="GrassField" type="MultiMeshInstance3D" parent="." unique_id=1081692424]
 material_override = SubResource("ShaderMaterial_lquwl")
@@ -520,6 +527,7 @@ environment = SubResource("Environment_dcsxo")
 
 [node name="Campfire" parent="." unique_id=1105897638 instance=ExtResource("6_7mycd")]
 transform = Transform3D(-0.35355338, 0, 0.35355338, 0, 0.5, 0, -0.35355338, 0, -0.35355338, 0.15985823, 0.551, 1.1490067)
+script = ExtResource("11_2cqfq")
 
 [node name="campfire_01_Plane_003" parent="Campfire" index="0" unique_id=859792126]
 mesh = SubResource("ArrayMesh_272bh")
