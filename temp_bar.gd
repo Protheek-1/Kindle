@@ -1,6 +1,6 @@
 extends ProgressBar
 
-@export var drain_per_second: float = 2.0
+@export var drain_per_second: float = 3
 @export var warm_per_second: float = 10.0
 
 var warmth_zone: Area3D

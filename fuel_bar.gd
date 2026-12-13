@@ -2,7 +2,7 @@ extends ProgressBar
 
 @export var drain_per_second: float = 2.0
 @export var max_flame_emission: float = 4.0
-@export var fuel_per_stick: float = 25.0
+@export var fuel_per_stick: float = 20.0
 @export var drop_off_radius: float = 3.8
 @export var fill_speed: float = 35.0
 var target_fuel: float = -1.0
