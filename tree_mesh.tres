@@ -20,8 +20,8 @@ shader_parameter/light_dir = Vector3(0.6, 0.4, 0.7)
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mmbrx"]
 render_priority = 0
 shader = ExtResource("1_tujdc")
-shader_parameter/leaf_mid = Color(0.042280972, 0.15264264, 0.120194204, 1)
-shader_parameter/leaf_tip = Color(0.32016104, 0.62194747, 0.32723683, 1)
+shader_parameter/leaf_mid = Color(0.088077016, 0.24059856, 0.19989467, 1)
+shader_parameter/leaf_tip = Color(0.2757622, 0.5968462, 0.46938753, 1)
 shader_parameter/glyph_scale = 4.5
 shader_parameter/wind_speed = 1.4
 shader_parameter/wind_strength = 0.06
