@@ -5,7 +5,7 @@ extends Control
 @export var edge_margin: float = 48.0
 @export var hide_distance: float = 10.0
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if not (player and campfire and camera):
 		return
 	if player.global_position.distance_to(campfire.global_position) < hide_distance:

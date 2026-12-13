@@ -49,7 +49,6 @@ func _ready() -> void:
 		var scale_y := randf_range(0.7, 1.35)
 		var xform := Transform3D(rot.scaled(Vector3(1.0, scale_y, 1.0)), pos)
 		mm.set_instance_transform(i, xform)
-		# Store tuft's X and Z in custom data!
 		mm.set_instance_custom_data(i, Color(pos.x, pos.z, 0.0, 0.0))
 
 	multimesh = mm

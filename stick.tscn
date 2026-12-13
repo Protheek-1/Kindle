@@ -57,6 +57,7 @@ script = ExtResource("1_1hssm")
 transform = Transform3D(1, -1.7484555e-07, 7.642742e-15, 0, -4.371139e-08, -1, 1.7484555e-07, 1, -4.371139e-08, 0.0019342899, 0.111463636, 0.0022434592)
 
 [node name="Tree_branch" parent="Tree branch by Poly by Google - 8w-ed__H6Tl" index="0" unique_id=1027759487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.656613e-10, -0.011016846)
 mesh = SubResource("ArrayMesh_w10rv")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1383624643]
@@ -64,7 +65,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05140114, 0, -0.28784567)
 shape = SubResource("SphereShape3D_dcsxo")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1726866327]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03325203, 0.2904244, -0.43814823)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03325203, 0.34071738, -0.43814823)
 light_color = Color(0.90688336, 0.7753292, 0.49677938, 1)
 light_energy = 0.8
 omni_range = 2.293

@@ -5,9 +5,9 @@
 [resource]
 render_priority = 0
 shader = ExtResource("1_vcqhd")
-shader_parameter/wall_color = Color(0.28, 0.3, 0.35, 1)
+shader_parameter/wall_color = Color(0.3148084, 0.3132899, 0.3200526, 1)
 shader_parameter/cutout_radius = 8.000000284999999
 shader_parameter/cutout_softness = 6.0
 shader_parameter/dither_pixel_size = 4.0
 shader_parameter/center_dither_opacity = 0.22
-shader_parameter/player_height_offset = 1.2470000592325001
+shader_parameter/player_height_offset = 1.2470000592325

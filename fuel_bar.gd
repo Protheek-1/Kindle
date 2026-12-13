@@ -25,7 +25,6 @@ func _process(delta: float) -> void:
 		value = move_toward(value, target_fuel, fill_speed * delta)
 	else:
 		value = target_fuel
-	#var ratio := value / max_value
 	var has_fuel := value > 0.01
 
 	if not light:
@@ -33,7 +32,6 @@ func _process(delta: float) -> void:
 	if not warmth_zone:
 		warmth_zone = get_tree().root.find_child("WarmthZone", true, false)
 
-	# Grab the converted flame ShaderMaterials from your Campfire mesh once
 	if flame_mats.is_empty():
 		var cf := get_tree().root.find_child("Campfire", true, false)
 		if cf:
@@ -44,7 +42,6 @@ func _process(delta: float) -> void:
 					if mat is ShaderMaterial:
 						flame_mats.append(mat)
 
-	# 1. Dim OmniLight3D (goes completely out at 0% fuel)
 	if light:
 		if has_fuel:
 			var light_curve: float = pow(ratio, 0.35)
@@ -53,7 +50,6 @@ func _process(delta: float) -> void:
 		else:
 			light.light_energy = 0.0
 
-	# 2. Fade flame alpha & emission down to completely invisible at 0% fuel
 	for mat in flame_mats:
 		mat.set_shader_parameter("fuel_ratio", ratio)
 		var param = mat.get_shader_parameter("albedo")
@@ -62,7 +58,6 @@ func _process(delta: float) -> void:
 		col.a = ratio
 		mat.set_shader_parameter("albedo", col)
 
-	# 3. Keep WarmthZone full-size until fuel completely hits 0
 	if warmth_zone:
 		warmth_zone.monitoring = has_fuel
 	
