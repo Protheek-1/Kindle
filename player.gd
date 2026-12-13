@@ -5,7 +5,7 @@ const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 const DASH_SPEED = 14.0
 const  DASH_DURATION = 0.18
-const DASH_COOLDOWN = 0.4
+const DASH_COOLDOWN = 0.3
 const DASH_HEAT_COST = 0.07
 @export var max_sticks: int = 3
 @export var wall_material: ShaderMaterial

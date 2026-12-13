@@ -11,6 +11,7 @@ uniform float max_char_scale : hint_range(0.6, 1.15) = 0.98;
 uniform float brightness_boost : hint_range(0.5, 4.0) = 1.6;
 uniform float bg_dim : hint_range(0.0, 0.3) = 0.0;
 uniform float floor_height_cutoff : hint_range(-10.0, 10.0) = 0.02;
+uniform vec3 bg_color : source_color = vec3(0.03, 0.06, 0.14); // Deep midnight blue background
 
 float brightness_glyph(int level, vec2 uv) {
 	vec2 p = floor(clamp(uv, 0.0, 0.999) * vec2(5.0, 7.0));
@@ -88,11 +89,12 @@ void fragment() {
 		vec2 padded_uv = (local_uv - 0.5) / (0.85 * char_scale) + 0.5;
 		bool inside = all(greaterThanEqual(padded_uv, vec2(0.0))) && all(lessThanEqual(padded_uv, vec2(1.0)));
 
-		if (inside && brightness_glyph(glyph_level, padded_uv) > 0.5) {
+	if (inside && brightness_glyph(glyph_level, padded_uv) > 0.5) {
 			vec3 boosted_ink = scene_col / max(max_rgb, 0.15);
-			ALBEDO = mix(scene_col * 1.8, boosted_ink * 0.95, 0.55);
-		} else {
-			ALBEDO = scene_col * bg_dim;
+			vec3 glyph_col = mix(scene_col * 1.8, boosted_ink * 0.95, 0.55);
+			ALBEDO = max(glyph_col, bg_color);
+	} else {
+			ALBEDO = max(scene_col * bg_dim, bg_color);
 		}
 	}
 	ALPHA = 1.0;
