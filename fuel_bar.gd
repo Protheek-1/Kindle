@@ -6,12 +6,17 @@ extends ProgressBar
 @export var drop_off_radius: float = 3.8
 @export var fill_speed: float = 35.0
 var target_fuel: float = -1.0
-var light: OmniLight3D
+@export var light: OmniLight3D
 var warmth_zone: Area3D
 var flame_mats: Array[ShaderMaterial] = []
 var campfire: Node3D
 var player: Node3D
 
+#func _ready() -> void:
+	#for node in get_tree().root.find_children("*", "CampfireLight", true, false):
+		#light = node as OmniLight3D
+		#break
+		
 func _process(delta: float) -> void:
 	if target_fuel < 0.0:
 		target_fuel = value
@@ -21,7 +26,7 @@ func _process(delta: float) -> void:
 	else:
 		value = target_fuel
 	#var ratio := value / max_value
-	var has_fuel := value > 0.0
+	var has_fuel := value > 0.01
 
 	if not light:
 		light = get_tree().root.find_child("OmniLight3D", true, false)
@@ -42,15 +47,15 @@ func _process(delta: float) -> void:
 	# 1. Dim OmniLight3D (goes completely out at 0% fuel)
 	if light:
 		if has_fuel:
+			var light_curve: float = pow(ratio, 0.35)
 			var flicker := sin(Time.get_ticks_msec() * 0.01) * 0.25 * ratio
-			#light.omni_range = lerp(2.0, 13.0, ratio) + flicker
-			light.light_energy = lerp(0.5, 3.5, ratio) + flicker
+			light.light_energy = lerp(0.8, 7.0, ratio) + flicker
 		else:
 			light.light_energy = 0.0
 
 	# 2. Fade flame alpha & emission down to completely invisible at 0% fuel
 	for mat in flame_mats:
-		mat.set_shader_parameter("emission_energy", max_flame_emission * ratio)
+		mat.set_shader_parameter("fuel_ratio", ratio)
 		var param = mat.get_shader_parameter("albedo")
 		var col: Color = param if param is Color else Color(1.0, 0.55, 0.1)
 

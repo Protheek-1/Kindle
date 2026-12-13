@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Kindle"
-run/main_scene="uid://ctw88a4nh7v2j"
+run/main_scene="uid://o43wf2k7m537"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

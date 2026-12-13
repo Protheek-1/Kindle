@@ -3,7 +3,7 @@ extends Control
 @export var campfire: Node3D
 @export var camera: Camera3D
 @export var edge_margin: float = 48.0
-@export var hide_distance: float = 8.0
+@export var hide_distance: float = 10.0
 
 func _process(delta: float) -> void:
 	if not (player and campfire and camera):
