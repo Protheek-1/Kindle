@@ -91,10 +91,12 @@ size = Vector2(2, 2)
 
 [sub_resource type="SystemFont" id="SystemFont_d13ii"]
 font_names = PackedStringArray("Consolas", "Courier New")
+subpixel_positioning = 0
 
 [sub_resource type="SystemFont" id="SystemFont_dcsxo"]
 font_names = PackedStringArray("Courier New")
 font_weight = 700
+subpixel_positioning = 0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7mycd"]
 bg_color = Color(0.97465426, 0.594458, 0, 1)
@@ -114,15 +116,18 @@ corner_radius_bottom_left = 6
 font_names = PackedStringArray("Courier New")
 font_weight = 600
 font_stretch = 75
+subpixel_positioning = 0
 
 [sub_resource type="SystemFont" id="SystemFont_1u8w0"]
 font_names = PackedStringArray("Courier New")
 font_weight = 600
 font_stretch = 75
+subpixel_positioning = 0
 
 [sub_resource type="SystemFont" id="SystemFont_c84w1"]
 font_names = PackedStringArray("Courier New")
 font_weight = 700
+subpixel_positioning = 0
 
 [sub_resource type="Environment" id="Environment_dcsxo"]
 background_mode = 1
@@ -744,7 +749,7 @@ theme_override_fonts/font = SubResource("SystemFont_1u8w0")
 theme_override_font_sizes/font_size = 24
 text = "heat"
 
-[node name="Pouch" type="Label" parent="CanvasLayer" unique_id=711971841]
+[node name="Pouch" type="Label" parent="CanvasLayer" unique_id=711971841 node_paths=PackedStringArray("player")]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -753,11 +758,11 @@ offset_top = 11.0
 offset_right = -14.0
 offset_bottom = 34.0
 grow_horizontal = 0
-theme_override_colors/font_color = Color(0.88392967, 0.7933527, 0.8381251, 1)
+theme_override_colors/font_color = Color(0.9596464, 0.8842107, 0.9245161, 1)
 theme_override_fonts/font = SubResource("SystemFont_c84w1")
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 24
 script = ExtResource("15_0odxb")
-max_sticks = null
+player = NodePath("../../Player")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=492049490]
 environment = SubResource("Environment_dcsxo")
