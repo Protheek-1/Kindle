@@ -10,15 +10,19 @@
 [ext_resource type="PackedScene" uid="uid://dnbnmydi1mlvl" path="res://Campfire by jeremy - dxxHpVXHLZg.glb" id="6_7mycd"]
 [ext_resource type="Script" uid="uid://cjg5vdvg43mc7" path="res://fuel_bar.gd" id="6_272bh"]
 [ext_resource type="Script" uid="uid://b0r0126v6ox8n" path="res://temp_bar.gd" id="7_5vw27"]
+[ext_resource type="Script" uid="uid://hswxdeystx3t" path="res://hud_viewport.gd" id="8_d13ii"]
 [ext_resource type="PackedScene" uid="uid://b8nrdmjkj3b84" path="res://Mushroom by jeremy - 2DAaKHD48ZP.glb" id="9_kek77"]
 [ext_resource type="Shader" uid="uid://xbo0k4jj0d6s" path="res://hud_passthrough.gdshader" id="9_yaehf"]
 [ext_resource type="PackedScene" uid="uid://bnkagq8jlwfhc" path="res://Low Poly Tree by julesgamer70000 - G7B5nPsSZs.glb" id="10_4c57u"]
+[ext_resource type="Script" uid="uid://de3upf3gmmfof" path="res://campfire_compass.gd" id="10_ryguw"]
 [ext_resource type="Script" uid="uid://d0j0lr4gsuqwi" path="res://campfire.gd" id="11_2cqfq"]
 [ext_resource type="ArrayMesh" uid="uid://dm55pq8ndkdjf" path="res://mushroom_red_mesh.tres" id="11_w48qg"]
 [ext_resource type="ArrayMesh" uid="uid://cc6wcd08it0vo" path="res://mushroom_purple_mesh.tres" id="12_vivmo"]
 [ext_resource type="PackedScene" uid="uid://che8f02uuljry" path="res://Wall Modular by Quaternius - itasw0GWNf.glb" id="13_074og"]
+[ext_resource type="Script" uid="uid://nmkijb61r4ph" path="res://stopwatch.gd" id="14_1u8w0"]
 [ext_resource type="ArrayMesh" uid="uid://spiqdwi10wct" path="res://tree_mesh.tres" id="14_2cqfq"]
 [ext_resource type="Shader" uid="uid://bmabrfxhecw27" path="res://wall_dither.gdshader" id="14_82xsv"]
+[ext_resource type="Script" uid="uid://7i680uolltwb" path="res://pouch.gd" id="15_0odxb"]
 [ext_resource type="ArrayMesh" uid="uid://qormfdscfljd" path="res://wall_mesh.tres" id="15_getpj"]
 [ext_resource type="Material" uid="uid://c1pq1whtyn068" path="res://wall_dither.tres" id="16_getpj"]
 
@@ -59,20 +63,6 @@ shader_parameter/player_pos = Vector3(0, 0, 0)
 shader_parameter/trample_radius = 1.15
 shader_parameter/trample_strength = 0.85
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7mycd"]
-bg_color = Color(0.97465426, 0.594458, 0, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5vw27"]
-bg_color = Color(0.36248362, 0.64380527, 0.7614484, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-
 [sub_resource type="ViewportTexture" id="ViewportTexture_cegan"]
 viewport_path = NodePath("Camera3D/HudViewport")
 
@@ -88,7 +78,7 @@ viewport_path = NodePath("Camera3D/HudViewport")
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2cqfq"]
 render_priority = 0
 shader = ExtResource("1_ig7tw")
-shader_parameter/world_char_size = 0.12000000360445001
+shader_parameter/world_char_size = 0.12000000360445
 shader_parameter/min_char_scale = 0.60000001546046
 shader_parameter/max_char_scale = 1.50000006659186
 shader_parameter/brightness_boost = 3.00000011875
@@ -98,6 +88,41 @@ shader_parameter/floor_height_cutoff = 0.02
 [sub_resource type="QuadMesh" id="QuadMesh_dcsxo"]
 flip_faces = true
 size = Vector2(2, 2)
+
+[sub_resource type="SystemFont" id="SystemFont_d13ii"]
+font_names = PackedStringArray("Consolas", "Courier New")
+
+[sub_resource type="SystemFont" id="SystemFont_dcsxo"]
+font_names = PackedStringArray("Courier New")
+font_weight = 700
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7mycd"]
+bg_color = Color(0.97465426, 0.594458, 0, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5vw27"]
+bg_color = Color(0.36248362, 0.64380527, 0.7614484, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="SystemFont" id="SystemFont_0odxb"]
+font_names = PackedStringArray("Courier New")
+font_weight = 600
+font_stretch = 75
+
+[sub_resource type="SystemFont" id="SystemFont_1u8w0"]
+font_names = PackedStringArray("Courier New")
+font_weight = 600
+font_stretch = 75
+
+[sub_resource type="SystemFont" id="SystemFont_c84w1"]
+font_names = PackedStringArray("Courier New")
+font_weight = 700
 
 [sub_resource type="Environment" id="Environment_dcsxo"]
 background_mode = 1
@@ -619,46 +644,11 @@ script = ExtResource("3_h2yge")
 
 [node name="HudViewport" type="SubViewport" parent="Camera3D" unique_id=184931141]
 transparent_bg = true
-size = Vector2i(360, 80)
-
-[node name="FuelBar" type="ProgressBar" parent="Camera3D/HudViewport" unique_id=255449036]
-offset_left = 10.0
-offset_top = 10.0
-offset_right = 230.0
-offset_bottom = 37.0
-theme_override_styles/fill = SubResource("StyleBoxFlat_7mycd")
-value = 100.0
-show_percentage = false
-script = ExtResource("6_272bh")
-
-[node name="TempBar" type="ProgressBar" parent="Camera3D/HudViewport" unique_id=144813444]
-offset_left = 10.0
-offset_top = 46.0
-offset_right = 230.0
-offset_bottom = 73.0
-theme_override_styles/fill = SubResource("StyleBoxFlat_5vw27")
-value = 100.0
-show_percentage = false
-script = ExtResource("7_5vw27")
-
-[node name="FuelLabel" type="Label" parent="Camera3D/HudViewport" unique_id=1581600726]
-offset_left = 253.0
-offset_top = 8.0
-offset_right = 297.0
-offset_bottom = 42.0
-theme_override_font_sizes/font_size = 24
-text = "fuel"
-
-[node name="TempLabel" type="Label" parent="Camera3D/HudViewport" unique_id=26587819]
-offset_left = 252.0
-offset_top = 44.0
-offset_right = 305.0
-offset_bottom = 78.0
-theme_override_font_sizes/font_size = 24
-text = "heat"
+size = Vector2i(1280, 720)
+script = ExtResource("8_d13ii")
 
 [node name="HudSprite" type="Sprite3D" parent="Camera3D" unique_id=1753809388]
-transform = Transform3D(1, 0, 0, 0, 1, 2.9802322e-08, 0, 0, 1, -6.854205, 4.4197936, -5.7254047)
+transform = Transform3D(1, 0, 0, 0, 1, 2.9802322e-08, 0, 0, 1, -1.9044595, 0.9197917, -2.225401)
 sorting_offset = 100.0
 material_override = SubResource("ShaderMaterial_yaehf")
 billboard = 1
@@ -669,6 +659,105 @@ texture = SubResource("ViewportTexture_272bh")
 material_override = SubResource("ShaderMaterial_2cqfq")
 extra_cull_margin = 16384.0
 mesh = SubResource("QuadMesh_dcsxo")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=483484078]
+layer = 10
+
+[node name="CampfireCompass" type="Control" parent="CanvasLayer" unique_id=1178336763 node_paths=PackedStringArray("player", "campfire", "camera")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("10_ryguw")
+player = NodePath("../../Player")
+campfire = NodePath("../../Campfire")
+camera = NodePath("../../Camera3D")
+
+[node name="Label" type="Label" parent="CanvasLayer/CampfireCompass" unique_id=78950646]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+rotation = 4.712389
+pivot_offset = Vector2(16, 16)
+theme_override_colors/font_color = Color(0.85490197, 0.5568628, 0.16078432, 0.14901961)
+theme_override_colors/font_outline_color = Color(0.8141732, 0.64077663, 0.7002725, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = SubResource("SystemFont_d13ii")
+theme_override_font_sizes/font_size = 32
+text = ">>"
+
+[node name="Stopwatch" type="Label" parent="CanvasLayer" unique_id=134244124]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -7.0
+offset_top = 14.0
+offset_right = 33.0
+offset_bottom = 42.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.9255767, 0.79530996, 0.8797345, 1)
+theme_override_fonts/font = SubResource("SystemFont_dcsxo")
+theme_override_font_sizes/font_size = 24
+script = ExtResource("14_1u8w0")
+
+[node name="FuelBar" type="ProgressBar" parent="CanvasLayer" unique_id=255449036]
+offset_left = 14.0
+offset_top = 17.0
+offset_right = 234.0
+offset_bottom = 44.0
+scale = Vector2(0.8, 0.8)
+theme_override_styles/fill = SubResource("StyleBoxFlat_7mycd")
+value = 100.0
+show_percentage = false
+script = ExtResource("6_272bh")
+
+[node name="TempBar" type="ProgressBar" parent="CanvasLayer" unique_id=144813444]
+offset_left = 14.0
+offset_top = 53.0
+offset_right = 234.0
+offset_bottom = 80.0
+scale = Vector2(0.8, 0.8)
+theme_override_styles/fill = SubResource("StyleBoxFlat_5vw27")
+value = 100.0
+show_percentage = false
+script = ExtResource("7_5vw27")
+
+[node name="FuelLabel" type="Label" parent="CanvasLayer" unique_id=1581600726]
+offset_left = 200.00002
+offset_top = 17.000002
+offset_right = 258.0
+offset_bottom = 51.0
+scale = Vector2(0.8, 0.8)
+theme_override_colors/font_color = Color(0.89079297, 0.8152115, 0.8540153, 1)
+theme_override_fonts/font = SubResource("SystemFont_0odxb")
+theme_override_font_sizes/font_size = 24
+text = "fuel"
+
+[node name="TempLabel" type="Label" parent="CanvasLayer" unique_id=26587819]
+offset_left = 199.00002
+offset_top = 53.0
+offset_right = 257.0
+offset_bottom = 87.0
+scale = Vector2(0.8, 0.8)
+theme_override_colors/font_color = Color(0.90394944, 0.8310979, 0.8460571, 1)
+theme_override_fonts/font = SubResource("SystemFont_1u8w0")
+theme_override_font_sizes/font_size = 24
+text = "heat"
+
+[node name="Pouch" type="Label" parent="CanvasLayer" unique_id=711971841]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -54.0
+offset_top = 11.0
+offset_right = -14.0
+offset_bottom = 34.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.88392967, 0.7933527, 0.8381251, 1)
+theme_override_fonts/font = SubResource("SystemFont_c84w1")
+theme_override_font_sizes/font_size = 32
+script = ExtResource("15_0odxb")
+max_sticks = null
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=492049490]
 environment = SubResource("Environment_dcsxo")
