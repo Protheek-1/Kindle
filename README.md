@@ -7,6 +7,9 @@ This is my first ever 3d game, a survival temperature game based in the forest a
 
 The project is built in godot, credit to jeremy for the campfire asset mesh and poly.pizza for some other assets, i added the textures and shaders tho, apologies for any lag might not run great on lower end devices.
 
+## rules
+your in a cooold forest, the fire is safe, and keeps you warm but its running out of fuel, explore the forest for sticks to keep your fire running, but be careful, spend too much time away from the fire and you might freeze!
+
 ## controls
 wasd and space for jump
 shift for dash (beware it uses some heat) 
